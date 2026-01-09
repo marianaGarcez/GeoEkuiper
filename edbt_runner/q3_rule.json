@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q3_trajectory",
+  "name": "EDBT Q3 - sliding trajectory construction",
+  "sql": "SELECT window_start() AS start, window_end() AS win_end, collect(*) AS trajectory FROM sncb_stream GROUP BY HOPPINGWINDOW(ms, 10000, 10)",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/trajectory/global",
+        "qos": 0
+      }
+    }
+  ]
+}

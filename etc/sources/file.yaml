@@ -26,3 +26,29 @@ default:
 
 test:
   path: test
+
+sncb:
+  fileType: csv
+  # Absolute path inside the eKuiper container where the SNCB CSV lives.
+  path: /kuiper/data
+  interval: 0
+  sendInterval: 0
+  actionAfterRead: 0
+  hasHeader: true
+  columns:
+    - time_utc
+    - device_id
+    - Vbat
+    - PCFA_mbar
+    - PCFF_mbar
+    - PCF1_mbar
+    - PCF2_mbar
+    - T1_mbar
+    - T2_mbar
+    - Code1
+    - Code2
+    - gps_speed
+    - gps_lat
+    - gps_lon
+  ignoreStartLines: 0
+  ignoreEndLines: 0

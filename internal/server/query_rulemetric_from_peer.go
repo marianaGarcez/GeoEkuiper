@@ -1,3 +1,6 @@
+//go:build peer_metrics
+// +build peer_metrics
+
 package server
 
 import (

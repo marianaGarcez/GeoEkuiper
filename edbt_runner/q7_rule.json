@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q7_topk_pairs",
+  "name": "EDBT Q7 - windowed global top-k closest pairs",
+  "sql": "SELECT window_start() AS start, window_end() AS win_end, topKPairs(collect(*), 10) AS pairs FROM sncb_stream GROUP BY TUMBLINGWINDOW(ss, 10)",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/knn/topk_pairs",
+        "qos": 0
+      }
+    }
+  ]
+}

@@ -100,7 +100,7 @@ All plugins list as follows:
 |--------------|----------------------------------------------------------------|
 | source       | random zmq                                                     |
 | sink         | file image influx redis tdengine zmq                           |
-| function     | accumulateWordCount countPlusOne echo geohash image labelImage |
+| function     | accumulateWordCount countPlusOne echo geohash geospatial image labelImage |
 
 User can get all pre-build plugins names and address by below Rest-APIs:
 

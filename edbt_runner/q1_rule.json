@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q1_highrisk",
+  "name": "EDBT Q1 - windowed point-in-region count",
+  "sql": "SELECT window_start() AS start, window_end() AS win_end, COUNT(*) AS cnt FROM sncb_stream WHERE distanceKm(gps_lon, gps_lat, 4.3658, 50.6456) <= 0.002 GROUP BY TUMBLINGWINDOW(ss, 10)",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/brake/alerts",
+        "qos": 0
+      }
+    }
+  ]
+}

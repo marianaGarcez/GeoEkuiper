@@ -127,8 +127,7 @@ bool geosLineIntersectsPolygonInterior(const char* lineWKT, const char* polyWKT)
 
 
 
-#cgo LDFLAGS: -L/usr/local/lib -lgeos_c
-#cgo CFLAGS: -I/usr/local/include
+#cgo LDFLAGS: -lgeos_c
 */
 import "C"
 

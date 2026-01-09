@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q2_variance",
+  "name": "EDBT Q2 - sliding variance anomaly with spatial exclusion",
+  "sql": "SELECT window_start() AS start, window_end() AS win_end, var(PCFA_mbar) AS varBP, var(PCFF_mbar) AS varFF, COUNT(*) AS cnt FROM sncb_stream WHERE gps_lon < 4.0 OR gps_lon > 4.6 OR gps_lat < 50.0 OR gps_lat > 50.8 GROUP BY HOPPINGWINDOW(ms, 10000, 10) HAVING var(PCFA_mbar) > 0.1 AND var(PCFF_mbar) <= 10",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/brake/variance",
+        "qos": 0
+      }
+    }
+  ]
+}

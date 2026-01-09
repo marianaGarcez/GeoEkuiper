@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q4_box_trajectory",
+  "name": "EDBT Q4 - box-constrained sliding trajectory",
+  "sql": "SELECT window_start() AS start, window_end() AS win_end, collect(*) AS trajectory FROM sncb_stream WHERE gps_lon >= 4.3 AND gps_lon <= 4.5 AND gps_lat >= 50.0 AND gps_lat <= 50.6 GROUP BY HOPPINGWINDOW(ms, 10000, 10)",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/trajectory/boxed",
+        "qos": 0
+      }
+    }
+  ]
+}

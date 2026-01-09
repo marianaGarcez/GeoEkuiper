@@ -1,3 +1,6 @@
+//go:build peer_metrics
+// +build peer_metrics
+
 package server
 
 import (
@@ -11,9 +14,9 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-memdb"
+	"github.com/google/uuid"
 	"github.com/lf-edge/ekuiper/internal/conf"
 	"github.com/lf-edge/ekuiper/internal/topo/rule"
-	uuid "github.com/satori/go.uuid"
 )
 
 func GetALLMetricsFromDB(db *memdb.MemDB) ([]*conf.RuleMetric, error) {
@@ -202,7 +205,7 @@ func stopRuleByRuleid(ruleid string) {
 						}
 						total := sumValues(myoperationcost)
 
-						rulestaticcache.Set(string(uuid.NewV4().String()),
+						rulestaticcache.Set(uuid.NewString(),
 							&ruleMetrics{Ruleid: rssatus.RuleId, Timespent: f,
 								Isremote:              rssatus.Transfered,
 								RuleSql:               rssatus.Rule.Sql,
@@ -433,11 +436,11 @@ func getrulemetrics() {
 							}
 							total := sumValues(myoperationcost)
 
-							rulestaticcache.Set(string(uuid.NewV4().String()),
-								&ruleMetrics{Ruleid: rssatus.RuleId, Timespent: f,
-									Isremote:              rssatus.Transfered,
-									RuleSql:               rssatus.Rule.Sql,
-									LastCompletiontime:    rm.LastCompletiontime,
+								rulestaticcache.Set(uuid.NewString(),
+									&ruleMetrics{Ruleid: rssatus.RuleId, Timespent: f,
+										Isremote:              rssatus.Transfered,
+										RuleSql:               rssatus.Rule.Sql,
+										LastCompletiontime:    rm.LastCompletiontime,
 									SamplingTime:          time.Now().Format(time.RFC3339Nano),
 									InputMessageCount:     inputmessagecount,
 									ProcessedMessageCount: processedcount,

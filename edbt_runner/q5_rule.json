@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q5_traj_speed_fence",
+  "name": "EDBT Q5 - per-device geofenced trajectory and speed summary",
+  "sql": "SELECT device_id, window_start() AS start, window_end() AS win_end, collect(*) AS trajectory, AVG(gps_speed) AS avg_speed, MIN(gps_speed) AS min_speed FROM sncb_stream WHERE gps_lon >= 4.32 AND gps_lon <= 4.48 AND gps_lat >= 50.60 AND gps_lat <= 50.72 GROUP BY device_id, HOPPINGWINDOW(ms, 45000, 5000) HAVING AVG(gps_speed) < 300.0 OR MIN(gps_speed) < 120.0",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/trajectory/fence",
+        "qos": 0
+      }
+    }
+  ]
+}

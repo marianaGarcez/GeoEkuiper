@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q9_per_device_knn",
+  "name": "EDBT Q9 - windowed per-device kNN",
+  "sql": "SELECT window_start() AS start, window_end() AS win_end, perDeviceKNN(collect(*), 3) AS neighbours FROM sncb_stream GROUP BY TUMBLINGWINDOW(ss, 10)",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/knn/per_device",
+        "qos": 0
+      }
+    }
+  ]
+}

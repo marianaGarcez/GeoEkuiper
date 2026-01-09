@@ -1,3 +1,6 @@
+//go:build peer_metrics
+// +build peer_metrics
+
 package server
 
 import (
@@ -6,8 +9,8 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/google/uuid"
 	"github.com/nats-io/nats.go"
-	uuid "github.com/satori/go.uuid"
 )
 
 func RefreshMetricsFromPeer() {
@@ -34,7 +37,7 @@ func RefreshMetricsFromPeer() {
 				}
 				// 处理接收到的 ruleMetrics 对象
 				fmt.Printf("Received ruleMetrics: %+v\n", rm)
-				rulestaticcache.Set(string(uuid.NewV4().String()), rm, 0)
+				rulestaticcache.Set(uuid.NewString(), rm, 0)
 			}
 
 		}

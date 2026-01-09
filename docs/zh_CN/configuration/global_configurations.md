@@ -101,7 +101,7 @@ Prometheus 端口可设置为与 eKuiper 的 REST 服务端口相同。这样设
 |----------|----------------------------------------------------------------|
 | source   | random zmq                                                     |
 | sink     | file image influx redis tdengine zmq                           |
-| function | accumulateWordCount countPlusOne echo geohash image labelImage |
+| function | accumulateWordCount countPlusOne echo geohash geospatial image labelImage |
 
 用户可以通过以下 Rest-API 获取所有预构建插件的名称和地址：
 

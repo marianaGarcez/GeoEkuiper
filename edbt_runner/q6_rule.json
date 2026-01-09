@@ -1,0 +1,17 @@
+{
+  "id": "edbt_q6_latitude_deviation",
+  "name": "EDBT Q6 - windowed latitude deviation self-join",
+  "sql": "SELECT device_id, window_start() AS start, window_end() AS win_end, (max(gps_lat) - min(gps_lat)) AS lat_span, COUNT(*) AS cnt FROM sncb_stream GROUP BY device_id, TUMBLINGWINDOW(ss, 10) HAVING (max(gps_lat) - min(gps_lat)) > 2.0",
+  "actions": [
+    {
+      "log": {}
+    },
+    {
+      "mqtt": {
+        "server": "tcp://host.docker.internal:1884",
+        "topic": "train/gps/lat_deviation",
+        "qos": 0
+      }
+    }
+  ]
+}

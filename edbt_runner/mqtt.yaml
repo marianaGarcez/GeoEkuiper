@@ -1,0 +1,6 @@
+default:
+  # Point eKuiper's default MQTT source at the host broker started by
+  # run_matrix.py (mosquitto on tcp://127.0.0.1:1884, reachable from
+  # inside the container via host.docker.internal).
+  server: "tcp://host.docker.internal:1884"
+  qos: 0
